@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil · GSB{% endblock %}
+
+{% block body %}
+    <h1>Bienvenue sur le parc automobile GSB</h1>
+    <p>Votre session est ouverte. Les outils sont affiches selon votre role.</p>
+
+    {% if is_manager %}
+        <p><a href="{{ path('app_manager_dashboard') }}">Acceder a l'espace gestionnaire</a></p>
+    {% endif %}
+    {% if is_granted('ROLE_VISITEUR') %}
+        <p><a href="{{ path('app_visitor_dashboard') }}">Acceder a l'espace visiteur medical</a></p>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}GSB - Parc automobile{% endblock %}</title>
+        <style>
+            body { font-family: system-ui, sans-serif; margin: 0; color: #172b4d; background: #f4f6f9; }
+            header, main { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+            header { display: flex; justify-content: space-between; align-items: center; }
+            main { background: white; border-radius: .75rem; box-shadow: 0 2px 12px #172b4d14; }
+            a, button { color: #0756a5; }
+            label { display: block; margin: 1rem 0 .35rem; }
+            input, button { box-sizing: border-box; padding: .65rem; font: inherit; }
+            input { width: 100%; max-width: 28rem; }
+            button { margin-top: 1rem; border: 0; border-radius: .3rem; background: #0756a5; color: white; cursor: pointer; }
+            .error { color: #b42318; }
+        </style>
+    </head>
+    <body>
+        <header>
+            <a href="{{ path('app_home') }}"><strong>GSB · Parc automobile</strong></a>
+            {% if app.user %}
+                <span>{{ app.user.userIdentifier }} · <a href="{{ path('app_logout') }}">Deconnexion</a></span>
+            {% endif %}
+        </header>
+        <main>{% block body %}{% endblock %}</main>
+    </body>
+</html>
